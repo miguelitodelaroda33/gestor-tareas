@@ -1,16 +1,69 @@
+body {
+  min-height: 100vh;
+  background-color: #f3f6fa;
+}
+
+main.container {
+  padding-block: 2rem;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  color: #1f2937;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.04em;
+}
+
+section {
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(31 41 55 / 5%);
+}
+
+section h2 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  color: #26364a;
+  font-size: 1.4rem;
+}
+
 .hidden {
   display: none !important;
 }
 
 .tarjeta {
-  padding: 1rem;
-  margin-bottom: 0.75rem;
-  border: 1px solid #374151;
-  border-radius: 8px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(31 41 55 / 4%);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-2px);
+  border-color: #cbd8e8;
+  box-shadow: 0 8px 18px rgb(31 41 55 / 8%);
+}
+
+.tarjeta:last-child {
+  margin-bottom: 0;
+}
+
+.tarjeta.tarea-completada {
+  background: #f5f7fa;
+  opacity: 0.72;
+}
+
+.tarjeta.tarea-completada:hover {
+  opacity: 0.9;
 }
 
 .completada {
@@ -18,18 +71,112 @@
   opacity: 0.6;
 }
 
+.proyecto-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.badge-estado,
+.badge-prioridad {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-estado.activo {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge-estado.archivado {
+  border-color: #e2e8f0;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.detalle-tarea {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  color: #64748b;
+}
+
+.prioridad-alta {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.prioridad-media {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.prioridad-baja {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #475569;
+}
+
 .acciones {
   display: flex;
-  gap: 0.4rem;
   flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .acciones button {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.85rem;
   margin: 0;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .filtros {
   margin: 1.5rem 0;
+}
+
+.filtros [role="group"] {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.filtros [role="group"] button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  main.container {
+    padding-block: 1rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  .tarjeta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .acciones {
+    width: 100%;
+  }
 }

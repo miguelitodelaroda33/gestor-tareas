@@ -90,9 +90,10 @@ async function cargarProyectos() {
     div.className = 'tarjeta';
 
     div.innerHTML = `
-      <span class="${proy.activo ? '' : 'completada'}">
-        <strong>${proy.nombre}</strong> (${proy.activo ? 'Activo' : 'Archivado'})
-      </span>
+      <div class="proyecto-info">
+        <strong class="${proy.activo ? '' : 'completada'}">${proy.nombre}</strong>
+        <span class="badge-estado ${proy.activo ? 'activo' : 'archivado'}">${proy.activo ? 'Activo' : 'Archivado'}</span>
+      </div>
       <div class="acciones">
         <button class="outline btn-ver-proy">Ver</button>
         <button class="secondary btn-estado-proy">${proy.activo ? 'Archivar' : 'Activar'}</button>
@@ -182,13 +183,16 @@ function pintarTareas(tareas) {
   for (let i = 0; i < tareas.length; i++) {
     const tarea = tareas[i];
     const div = document.createElement('div');
-    div.className = 'tarjeta';
+    div.className = `tarjeta${tarea.completada ? ' tarea-completada' : ''}`;
 
     div.innerHTML = `
       <div>
         <strong class="${tarea.completada ? 'completada' : ''}">${tarea.titulo}</strong>
         <br />
-        <small>Prioridad: ${tarea.prioridad} | Fecha: ${formatearFecha(tarea.fechaLimite)}</small>
+        <small class="detalle-tarea">
+          <span class="badge-prioridad prioridad-${tarea.prioridad}">${tarea.prioridad}</span>
+          <span>Fecha: ${formatearFecha(tarea.fechaLimite)}</span>
+        </small>
       </div>
       <div class="acciones">
         <button class="btn-hecha">${tarea.completada ? 'Reabrir' : 'Hecha'}</button>
