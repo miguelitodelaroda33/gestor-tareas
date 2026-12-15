@@ -7,13 +7,18 @@ export function formatearFecha(fecha) {
 }
 
 export function mostrarAviso(mensaje, esError = false) {
+  let color = '#16a34a';
+  if (esError) {
+    color = '#dc2626';
+  }
+
   Toastify({
     text: mensaje,
     duration: 2500,
     gravity: 'bottom',
     position: 'right',
     style: {
-      background: esError ? '#dc2626' : '#16a34a',
+      background: color,
     },
   }).showToast();
 }

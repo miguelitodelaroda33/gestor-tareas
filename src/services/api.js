@@ -19,17 +19,27 @@ export async function obtenerTareaPorId(id) {
 // 3. GET tareas completadas
 export async function obtenerTareasCompletadas() {
   const res = await fetch(`${URL_API}/tareas?completada=true`);
-  if (!res.ok) return [];
+  if (!res.ok) {
+    return [];
+  }
   const datos = await res.json();
-  return Array.isArray(datos) ? datos : [];
+  if (!Array.isArray(datos)) {
+    return [];
+  }
+  return datos;
 }
 
 // 4. GET tareas pendientes
 export async function obtenerTareasPendientes() {
   const res = await fetch(`${URL_API}/tareas?completada=false`);
-  if (!res.ok) return [];
+  if (!res.ok) {
+    return [];
+  }
   const datos = await res.json();
-  return Array.isArray(datos) ? datos : [];
+  if (!Array.isArray(datos)) {
+    return [];
+  }
+  return datos;
 }
 
 // 5. GET tareas urgentes (prioridad alta y que no esten hechas)
@@ -51,9 +61,14 @@ export async function obtenerTareasUrgentes() {
 // 6. GET buscar tareas por titulo
 export async function buscarTareas(texto) {
   const res = await fetch(`${URL_API}/tareas?titulo=${texto}`);
-  if (!res.ok) return [];
+  if (!res.ok) {
+    return [];
+  }
   const datos = await res.json();
-  return Array.isArray(datos) ? datos : [];
+  if (!Array.isArray(datos)) {
+    return [];
+  }
+  return datos;
 }
 
 // 7. DELETE borrar tarea
@@ -67,6 +82,45 @@ export async function eliminarTarea(id) {
 // 8. GET todos los proyectos
 export async function obtenerProyectos() {
   const res = await fetch(`${URL_API}/proyectos`);
+  const registros = await res.json();
+  const proyectos = [];
+
+  for (let i = 0; i < registros.length; i += 1) {
+    if (registros[i].tipo !== 'usuario') {
+      proyectos.push(registros[i]);
+    }
+  }
+
+  return proyectos;
+}
+
+// Autenticación: los usuarios comparten el recurso /proyectos.
+export async function obtenerUsuarios() {
+  const res = await fetch(`${URL_API}/proyectos`);
+  const registros = await res.json();
+  const usuarios = [];
+
+  for (let i = 0; i < registros.length; i += 1) {
+    if (registros[i].tipo === 'usuario') {
+      usuarios.push(registros[i]);
+    }
+  }
+
+  return usuarios;
+}
+
+export async function registrarUsuario(datosUsuario) {
+  const res = await fetch(`${URL_API}/proyectos`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      tipo: 'usuario',
+      usuario: datosUsuario.usuario,
+      email: datosUsuario.email,
+      password: datosUsuario.password,
+    }),
+  });
+  if (!res.ok) throw new Error('MockAPI rechazó el registro del usuario.');
   return await res.json();
 }
 
