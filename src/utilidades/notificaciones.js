@@ -1,10 +1,5 @@
-import dayjs from 'dayjs';
 import Toastify from 'toastify-js';
-
-export function formatearFecha(fecha) {
-  if (!fecha) return 'Sin fecha';
-  return dayjs(fecha).format('DD/MM/YYYY');
-}
+import Swal from 'sweetalert2';
 
 export function mostrarAviso(mensaje, esError = false) {
   let color = '#16a34a';
@@ -21,4 +16,13 @@ export function mostrarAviso(mensaje, esError = false) {
       background: color,
     },
   }).showToast();
+}
+
+export function mostrarDialogo(opciones) {
+  return Swal.fire({
+    background: '#14181f',
+    color: '#f5f5f5',
+    confirmButtonColor: '#d4af37',
+    ...opciones,
+  });
 }
